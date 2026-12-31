@@ -1,15 +1,13 @@
-"use client";
-
-import { useState } from "react";
+import { BriefcaseBusiness, MapPin } from "lucide-react";
 
 const roles = [
   {
     id: "bain",
     company: "Bain & Company",
     location: "Gurugram, Haryana, India · On-site",
-    tenure: "Full-time · Aug 2026 - Present",
+    tenure: "Full-time",
     title: "Associate",
-    period: "Aug 2026 - Present",
+    period: "Aug 2026 – Present",
     summary:
       "Collaborating with customer teams on a data product that cleans and transforms information, then makes it usable through chat and downloadable presentations.",
     bullets: [
@@ -23,11 +21,11 @@ const roles = [
     id: "lead",
     company: "Detroit Software Consultant India Pvt Ltd.",
     location: "Gurugram, Haryana, India · On-site",
-    tenure: "Full-time · 3 yrs 4 mos",
+    tenure: "Full-time · 4 mos",
     title: "Associate Team Lead",
-    period: "Apr 2026 - Aug 2026",
+    period: "Apr 2026 – Aug 2026",
     summary:
-      "Leading delivery across product and engineering efforts while mentoring developers and keeping execution aligned with client goals.",
+      "Led delivery across product and engineering efforts while mentoring developers and keeping execution aligned with client goals.",
     bullets: [
       "Played a pivotal role in delivering scalable software solutions while guiding cross-functional teams through delivery and technical decision-making.",
       "Analyzed client requirements closely to shape solutions that were practical, reliable, and aligned with business objectives.",
@@ -39,9 +37,9 @@ const roles = [
     id: "developer",
     company: "Detroit Software Consultant India Pvt Ltd.",
     location: "Gurugram, Haryana, India · On-site",
-    tenure: "Full-time · 3 yrs 4 mos",
+    tenure: "Full-time · 2 yrs",
     title: "Software Developer",
-    period: "Jun 2024 - May 2026",
+    period: "Jun 2024 – May 2026",
     summary:
       "Built end-to-end solutions across frontend, backend, and cloud infrastructure for client-facing and internal products.",
     bullets: [
@@ -55,9 +53,9 @@ const roles = [
     id: "associate",
     company: "Detroit Software Consultant India Pvt Ltd.",
     location: "Gurugram, Haryana, India · On-site",
-    tenure: "Full-time · 3 yrs 4 mos",
+    tenure: "Full-time · 1 yr 3 mos",
     title: "Associate Software Developer",
-    period: "Apr 2023 - Jun 2024",
+    period: "Apr 2023 – Jun 2024",
     summary:
       "Started by building prototypes, web applications, and proof-of-concepts for both internal and client work.",
     bullets: [
@@ -70,11 +68,12 @@ const roles = [
 ];
 
 export default function WorkExperienceSection() {
-  const [activeRole, setActiveRole] = useState(roles[0].id);
-  const activeRoleData = roles.find((role) => role.id === activeRole) ?? roles[0];
-
   return (
-    <section id="work-experience" className="w-full bg-[#f7f7f5] py-12 md:py-24 lg:py-32" aria-labelledby="work-heading">
+    <section
+      id="work-experience"
+      className="w-full bg-[#f7f7f5] py-12 md:py-24 lg:py-32"
+      aria-labelledby="work-heading"
+    >
       <div className="container flex flex-col gap-8 px-4 md:px-6">
         <div className="max-w-3xl space-y-4">
           <p className="eyebrow">Experience</p>
@@ -86,56 +85,53 @@ export default function WorkExperienceSection() {
           </p>
         </div>
 
-        <div className="rounded-[2rem] border border-black/10 bg-white p-6 shadow-[0_20px_50px_rgba(0,0,0,0.04)] sm:p-8 lg:p-10">
-          <div className="flex flex-col gap-3 border-b border-black/10 pb-5 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <h3 className="text-2xl font-semibold tracking-[-0.02em]">{activeRoleData.company}</h3>
-              <p className="mt-2 text-sm uppercase tracking-[0.2em] text-black/60">{activeRoleData.location}</p>
-            </div>
-            <div className="rounded-full border border-black/10 bg-[#f7f7f5] px-3 py-1 text-sm font-medium text-black/75">
-              {activeRoleData.tenure}
-            </div>
-          </div>
+        <ol className="relative space-y-6 before:absolute before:bottom-8 before:left-[7px] before:top-8 before:w-px before:bg-[#d9d5ca] sm:space-y-8 sm:before:left-[9px]">
+          {roles.map((role, index) => (
+            <li key={role.id} className="relative pl-8 sm:pl-12">
+              <span
+                aria-hidden="true"
+                className={`absolute left-0 top-8 z-10 h-4 w-4 rounded-full border-[4px] border-[#f7f7f5] ${
+                  index === 0 ? "bg-[#1f4b38]" : "bg-[#9ab29a]"
+                } sm:left-[2px]`}
+              />
+              <article className="overflow-hidden rounded-2xl border border-[#ded9cd] bg-[#fffefa] shadow-[0_3px_10px_rgba(32,29,20,0.04)]">
+                <div className="p-5 sm:p-7 lg:p-8">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0">
+                      <h3 className="text-xl font-semibold leading-snug tracking-[-0.02em] text-black sm:text-2xl">
+                        {role.title}
+                      </h3>
+                      <p className="mt-1 text-base font-medium text-black/75">{role.company}</p>
+                      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-black/60">
+                        <span className="inline-flex items-center gap-1.5">
+                          <BriefcaseBusiness className="h-4 w-4" aria-hidden="true" />
+                          {role.tenure}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <MapPin className="h-4 w-4" aria-hidden="true" />
+                          {role.location}
+                        </span>
+                      </div>
+                    </div>
+                    <span className="inline-flex w-fit shrink-0 rounded-full bg-[#edf0e9] px-3.5 py-1.5 text-sm font-medium text-[#244333]">
+                      {role.period}
+                    </span>
+                  </div>
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            {roles.map((role) => {
-              const isActive = role.id === activeRole;
-              return (
-                <button
-                  key={role.id}
-                  type="button"
-                  onClick={() => setActiveRole(role.id)}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition ${
-                    isActive
-                      ? "bg-black text-white"
-                      : "border border-black/10 bg-white text-black/75 hover:bg-[#f7f7f5]"
-                  }`}
-                >
-                  {role.title}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-8 rounded-[1.5rem] border border-black/10 bg-[#f7f7f5] p-6 sm:p-8">
-            <div className="flex flex-col gap-3 border-b border-black/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-lg font-semibold text-black">{activeRoleData.title}</p>
-                <p className="mt-1 text-base text-black/70">{activeRoleData.summary}</p>
-              </div>
-              <span className="text-sm font-medium uppercase tracking-[0.2em] text-black/60">{activeRoleData.period}</span>
-            </div>
-
-            <ul className="mt-6 space-y-3 text-lg leading-relaxed text-black/75">
-              {activeRoleData.bullets.map((item, index) => (
-                <li key={index} className="flex gap-3">
-                  <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-black" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+                  <p className="mt-5 max-w-4xl text-base leading-relaxed text-black/75">{role.summary}</p>
+                  <ul className="mt-5 space-y-2.5 text-base leading-relaxed text-black/75">
+                    {role.bullets.map((bullet) => (
+                      <li key={bullet} className="flex gap-3">
+                        <span aria-hidden="true" className="mt-[0.65rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#91ad91]" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
