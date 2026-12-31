@@ -4,10 +4,10 @@ export function getOpenApiDocument(baseUrl = getSiteUrl()) {
   return {
     openapi: "3.1.0",
     info: {
-      title: "Sourav Bandyopadhyay portfolio API",
+      title: "Sourav Bandyopadhyay Portfolio API",
       version: "1.0.0",
       description:
-        "Public read surfaces and the contact form for Sourav Bandyopadhyay's portfolio. No authentication. This is not the Vercel platform API.",
+        "Public read surfaces and contact form. Stable API operations use /api/v1/. Breaking changes receive a new URL version; deprecations use Deprecation and Sunset headers and at least six months notice. No authentication. This is not the Vercel platform API.",
     },
     servers: [{ url: baseUrl }],
     paths: {
@@ -100,8 +100,51 @@ export function getOpenApiDocument(baseUrl = getSiteUrl()) {
           },
           responses: {
             "200": { description: "Resend accepted the message" },
-            "500": { description: "Resend or the server rejected the message" },
+            "405": { description: "Method not allowed", headers: { Allow: { schema: { type: "string", example: "POST" } } }, content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ApiProblem" } } } },
+            "400": { description: "Invalid JSON", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ApiProblem" } } } },
+            "422": { description: "Invalid contact fields", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ApiProblem" } } } },
+            "502": { description: "Email provider rejected the request", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ApiProblem" } } } },
+            "503": { description: "Email service unavailable", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ApiProblem" } } } },
+            "500": { description: "Unexpected server error", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ApiProblem" } } } },
           },
+        },
+      },
+      "/api/v1/send": {
+        post: {
+          operationId: "submitContactV1",
+          summary: "Submit the public contact form (v1)",
+          description: "Stable v1 path for the contact form. The legacy /api/send path remains available for compatibility.",
+          requestBody: {
+            required: true,
+            content: { "application/json": { schema: { type: "object", required: ["name", "email", "message"], properties: { name: { type: "string", minLength: 1 }, email: { type: "string", format: "email", minLength: 1 }, message: { type: "string", minLength: 1 } }, additionalProperties: false } } },
+          },
+          responses: {
+            "200": { description: "Message accepted by the email provider" },
+            "405": { description: "Method not allowed", headers: { Allow: { schema: { type: "string", example: "POST" } } }, content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ApiProblem" } } } },
+            "400": { description: "Malformed JSON or invalid body", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ApiProblem" } } } },
+            "422": { description: "Invalid contact fields", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ApiProblem" } } } },
+            "502": { description: "Email provider rejected the request", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ApiProblem" } } } },
+            "503": { description: "Email service unavailable", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ApiProblem" } } } },
+            "500": { description: "Unexpected server error", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ApiProblem" } } } },
+          },
+        },
+      },
+    },
+    components: {
+      schemas: {
+        ApiProblem: {
+          type: "object",
+          description: "RFC 9457 Problem Details with stable machine-readable code and resolution hint.",
+          required: ["type", "title", "status", "code", "detail", "resolution"],
+          properties: {
+            type: { type: "string", format: "uri" },
+            title: { type: "string" },
+            status: { type: "integer" },
+            code: { type: "string", example: "INVALID_FIELDS" },
+            detail: { type: "string" },
+            resolution: { type: "string" },
+          },
+          additionalProperties: false,
         },
       },
     },

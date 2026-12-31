@@ -7,6 +7,8 @@ const links = [
   { href: "/writing", label: "Writing" },
   { href: "/production-incidents", label: "Production stories" },
   { href: "/docs", label: "Developer resources" },
+  { href: "/cli", label: "Portfolio CLI" },
+  { href: "https://github.com/SouravBandyopadhyay/SouravBandyopadhyay.github.io", label: "GitHub" },
 ];
 
 export function SiteFooter() {

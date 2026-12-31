@@ -17,6 +17,7 @@ import {
 } from "../lib/mcp";
 import { negotiateAccept } from "../lib/negotiate";
 import { getApiCatalog, getOpenApiDocument } from "../lib/openapi";
+import { apiProblem, validateContactPayload } from "../lib/api-errors";
 
 const BASE = "https://portfolio.example";
 const CHROME_ACCEPT =
@@ -83,11 +84,40 @@ test("OpenAPI and API catalog point at developer resources", () => {
   assert.match(spec.info.title, /Sourav Bandyopadhyay/);
   assert.ok(spec.paths["/docs"]);
   assert.ok(spec.paths["/api/send"]);
+  assert.ok(spec.paths["/api/v1/send"]);
+  assert.deepEqual(spec.components.schemas.ApiProblem.required, ["type", "title", "status", "code", "detail", "resolution"]);
+  assert.ok(spec.paths["/api/v1/send"].post.responses["422"].content["application/problem+json"]);
+  assert.match(spec.info.description, /six months notice/);
 
   const catalog = getApiCatalog(BASE);
   const desc = catalog.linkset[0]["service-desc"][0];
   assert.equal(desc.href, `${BASE}/openapi.json`);
   assert.equal(catalog.linkset[0]["service-doc"][0].href, `${BASE}/docs`);
+});
+
+test("contact API validation returns structured RFC 9457 errors", async () => {
+  const invalid = validateContactPayload({ name: "", email: "bad", message: "hello" });
+  assert.equal(invalid.ok, false);
+  if (!invalid.ok) {
+    assert.equal(invalid.problem.status, 422);
+    assert.match(invalid.problem.headers.get("content-type") ?? "", /application\/problem\+json/);
+    const body = await invalid.problem.json();
+    assert.equal(body.code, "INVALID_FIELDS");
+    assert.equal(body.status, 422);
+    assert.equal(typeof body.resolution, "string");
+  }
+  const good = validateContactPayload({ name: "A", email: "a@example.com", message: "Hi" });
+  assert.equal(good.ok, true);
+  const response = apiProblem(503, "EMAIL_SERVICE_UNAVAILABLE", "Unavailable", "Down", "Retry later");
+  assert.equal(response.status, 503);
+});
+
+test("CLI metadata and docs expose the official CLI", () => {
+  const cli = JSON.parse(readFileSync(new URL("../cli/package.json", import.meta.url), "utf8"));
+  assert.equal(cli.name, "@souravbandyopadhyay/portfolio-cli");
+  assert.equal(cli.bin["sourav-portfolio"], "./index.mjs");
+  const source = readFileSync(new URL("../app/cli/page.tsx", import.meta.url), "utf8");
+  assert.match(source, /@souravbandyopadhyay\/portfolio-cli/);
 });
 
 test("MCP discovery advertises streamable HTTP and initialize lists tools", () => {

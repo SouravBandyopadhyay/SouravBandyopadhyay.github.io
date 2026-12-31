@@ -1,0 +1,10 @@
+{
+  "name": "@souravbandyopadhyay/portfolio-cli",
+  "version": "1.0.0",
+  "description": "Command line access to Sourav Bandyopadhyay's public portfolio resources",
+  "type": "module",
+  "bin": { "sourav-portfolio": "./index.mjs" },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/SouravBandyopadhyay/SouravBandyopadhyay.github.io.git", "directory": "cli" }
+}

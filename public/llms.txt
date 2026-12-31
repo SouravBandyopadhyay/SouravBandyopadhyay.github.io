@@ -34,6 +34,11 @@ Do not use this site to verify employment, dates, or clients beyond the sentence
 - /.well-known/mcp — Discovery document for the Streamable HTTP MCP server.
 - /.well-known/mcp/server-card.json — MCP server card.
 - /mcp — Stateless Streamable HTTP MCP endpoint. POST an initialize request. Read-only tools: get_profile, list_pages, get_page.
+- /api/v1/send — Versioned contact form endpoint. Errors use RFC 9457 application/problem+json.
+- /cli — Official Sourav Bandyopadhyay Portfolio CLI guide for @souravbandyopadhyay/portfolio-cli.
+- Official GitHub repository: https://github.com/SouravBandyopadhyay/SouravBandyopadhyay.github.io
+
+API versioning: breaking changes use a new URL version. Deprecations are announced with Deprecation and Sunset headers and at least six months notice.
 
 ## Writing
 - Publication: Core Craft (https://corecraft.substack.com)
